@@ -1,11 +1,12 @@
 
 # Java & PostgreSQL Engineering Portfolio
 
-![Java](https://img.shields.io/badge/Java-Release%208-orange)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue)
-![Maven](https://img.shields.io/badge/Build-Maven-red)
-![JUnit](https://img.shields.io/badge/JUnit-5-green)
-![Tests](https://img.shields.io/badge/Tests-18%20Passed-brightgreen)
+
+[![Java](https://img.shields.io/badge/Java-Release%208-orange)](https://docs.oracle.com/javase/8/docs/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue)](https://www.postgresql.org/docs/17/)
+[![Maven](https://img.shields.io/badge/Build-Maven-red)](https://maven.apache.org/guides/)
+[![JUnit](https://img.shields.io/badge/JUnit-5-green)](https://junit.org/junit5/docs/current/user-guide/)
+[![Tests](https://img.shields.io/badge/Tests-18%20Passed-brightgreen)](docs/Verification_Results_Final.pdf)
 
 ## Overview
 
