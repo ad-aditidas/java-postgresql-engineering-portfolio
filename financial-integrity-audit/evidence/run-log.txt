@@ -1,0 +1,11 @@
+Java 21.0.13.1
+ID | Decimal input | Math.round | Decimal HALF_UP | Comparison
+T01 | 1.005 | 1.00 | 1.01 | DIFFERENCE
+T02 | 2.675 | 2.68 | 2.68 | MATCH
+T03 | 100.005 | 100.01 | 100.01 | MATCH
+T04 | 100.00499999999998 | 100.00 | 100.00 | MATCH
+T05 | -1.125 | -1.12 | -1.13 | DIFFERENCE
+T06 | 0.00 | 0.00 | 0.00 | MATCH
+T07 | 100.0049 | staged=100.01 | direct=100.00 | DIFFERENCE
+T08 | 3 x 100.005 | per-line=300.03 | aggregate=300.02 | DIFFERENCE
+8/8 assertions passed. Synthetic standalone Java only; no database connection.

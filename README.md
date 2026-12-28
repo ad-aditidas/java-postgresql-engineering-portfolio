@@ -46,6 +46,10 @@ environment and are not production performance guarantees.
 | 4 | Monetary calculation precision | BigDecimal and explicit rounding |
 | 5 | Inventory transaction consistency | Ordered row locks, conditional updates and rollback |
 
+### Financial Integrity & Payment Regression Testing (standalone extension)
+
+The [financial integrity audit module](financial-integrity-audit/README.md) contains an anonymized PostgreSQL/JDBC migration case study, a synthetic precision lab, JUnit equivalents and a proposed migration investigation matrix. Eight standalone Java assertions were executed successfully on Java 21; the Maven/JUnit suite and database version-pair tests remain unexecuted. This module is independently runnable and does not change the existing 18-test baseline or require the original test database.
+
 ### Advanced Transaction Scenarios
 
 - Concurrent inventory transfers
