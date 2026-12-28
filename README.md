@@ -2,11 +2,11 @@
 # Java & PostgreSQL Engineering Portfolio
 
 
-[![Java](https://img.shields.io/badge/Java-Release%208-orange)](https://docs.oracle.com/javase/8/docs/)
+[![Java](https://img.shields.io/badge/Java-Release%208%20%2B%2017-orange)](https://docs.oracle.com/javase/8/docs/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-blue)](https://www.postgresql.org/docs/17/)
 [![Maven](https://img.shields.io/badge/Build-Maven-red)](https://maven.apache.org/guides/)
 [![JUnit](https://img.shields.io/badge/JUnit-5-green)](https://junit.org/junit5/docs/current/user-guide/)
-[![Tests](https://img.shields.io/badge/Tests-18%20Passed-brightgreen)](docs/Verification_Results_Final.pdf)
+[![JUnit tests](https://img.shields.io/badge/JUnit%20tests-26%20passed-brightgreen)](docs/verification-results.md)
 
 ## Overview
 
@@ -22,8 +22,10 @@ on synthetic enterprise application scenarios.
 
 | Metric | Verified Result |
 |---|---:|
-| Automated regression tests | 18/18 passed |
-| Test failures and errors | 0 |
+| Original engineering regression tests (26 Nov 2026) | 18/18 passed |
+| Financial integrity module JUnit tests (28 Dec 2026) | 8/8 passed |
+| Combined verified JUnit tests across two separate runs | 26/26 passed |
+| Test failures, errors and skips across those runs | 0 |
 | Repeated claim requests | 3,600 |
 | Duplicate claims prevented | 2,550 |
 | Repeated bidirectional inventory transfers | 1,000 |
@@ -33,8 +35,7 @@ on synthetic enterprise application scenarios.
 | Query execution time reduction | 99.49% |
 | Database buffer access reduction | 99.70% |
 
-All results were obtained in a controlled local test
-environment and are not production performance guarantees.
+All results were obtained in controlled local test environments and are not production performance guarantees. The original 18-test baseline and the new eight-test module were verified in separate runs, not a single 26-test Maven build. The new module's eight standalone Java assertions cover equivalent scenarios and are not counted again.
 
 ## Engineering Case Studies
 
@@ -48,7 +49,7 @@ environment and are not production performance guarantees.
 
 ### Financial Integrity & Payment Regression Testing (standalone extension)
 
-The [financial integrity audit module](financial-integrity-audit/README.md) contains an anonymized PostgreSQL/JDBC migration case study, a synthetic precision lab, JUnit equivalents and a proposed migration investigation matrix. Eight standalone Java assertions were executed successfully on Java 21; the Maven/JUnit suite and database version-pair tests remain unexecuted. This module is independently runnable and does not change the existing 18-test baseline or require the original test database.
+The [financial integrity audit module](financial-integrity-audit/README.md) contains an anonymized PostgreSQL/JDBC migration case study, a synthetic precision lab, JUnit equivalents and a proposed migration investigation matrix. Eight standalone Java assertions and eight corresponding Maven/JUnit tests passed locally on Java 21.0.13 on 28 December 2026. The Maven build completed in 2.637 seconds. [Execution evidence](financial-integrity-audit/evidence/local-junit-verification-2026-12-28.md). PostgreSQL/JDBC version-pair tests remain unexecuted. This module is independently runnable and does not change the existing 18-test baseline or require the original test database.
 
 ### Advanced Transaction Scenarios
 
@@ -85,7 +86,7 @@ in both directions for the tested UTC date.
 
 ## Technology Stack
 
-- Java (compiled with release 8 using JDK 21)
+- Java (original module compiled with release 8; financial integrity extension compiled with release 17; both using JDK 21)
 - JDBC
 - PostgreSQL 17
 - Apache Maven
@@ -107,6 +108,12 @@ in both directions for the tested UTC date.
 |   `-- Verification_Results_Final.pdf
 |-- sql/
 |   `-- performance-benchmark.sql
+|-- financial-integrity-audit/
+|   |-- README.md
+|   |-- pom.xml
+|   |-- docs/
+|   |-- evidence/
+|   `-- src/
 `-- src/
     |-- main/java/
     |   |-- Cases.java
@@ -196,12 +203,23 @@ table before removing it in the disposable database.
 Execution times may vary depending on hardware,
 database configuration, caching and query planning.
 
+### 5. Execute the standalone financial integrity module
+
+From the repository root (JDK 21 and Maven; no database required):
+
+```powershell
+mvn -f financial-integrity-audit/pom.xml clean test
+```
+
+Expected result: 8 tests, 0 failures, 0 errors, 0 skipped. This is separate from the original 18-test build.
+
 ## Technical Documentation
 
 - [Technical Engineering Portfolio](docs/Java_PostgreSQL_Technical_Portfolio_Final.pdf)
 - [Verification Results Report](docs/Verification_Results_Final.pdf)
 - [Technical Design](docs/technical-design.md)
 - [Detailed Verification Results](docs/verification-results.md)
+- [Financial Integrity Module — Local JUnit Verification](financial-integrity-audit/evidence/local-junit-verification-2026-12-28.md)
 
 ## Engineering Practices Demonstrated
 

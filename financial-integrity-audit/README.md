@@ -15,12 +15,13 @@ With JDK 17+ and Maven installed, from this module:
 ```sh
 mvn test
 ```
-Eight JUnit tests are supplied; Maven was unavailable in the preparation environment, so those tests have not been executed. The dependency-free Java run is the verified result.
+Eight JUnit tests were executed successfully on the author's Windows machine on 28 December 2026 using JDK 21.0.13 and Maven (`mvn clean test`). The compiler targeted Java release 17. Results: 8 tests, 0 failures, 0 errors, 0 skipped; BUILD SUCCESS; total build time 2.637 seconds. The standalone Java demonstration also passed all eight corresponding checks. They are equivalent scenarios, not 16 independent test cases. See [local JUnit verification](evidence/local-junit-verification-2026-12-28.md).
 
 ## Documentation
 - [Historical case study](docs/payment-precision-case-study.md)
 - [Planned JDBC investigation](docs/root-cause-investigation.md)
 - [Proposed audit methodology](docs/audit-methodology.md)
-- [Verified execution log](evidence/run-log.txt)
+- [Verified standalone execution log](evidence/run-log.txt)
+- [Local Maven/JUnit verification (28 Dec 2026)](evidence/local-junit-verification-2026-12-28.md)
 
 No PostgreSQL or JDBC version-pair comparison has been executed. The original migration's root cause cannot be confirmed from this demonstration.
